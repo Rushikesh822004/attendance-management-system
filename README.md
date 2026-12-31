@@ -70,4 +70,4 @@ Open `http://127.0.0.1:8000/` in your browser.
 
 ## Security Before Deployment
 
-The current development settings contain a committed Django secret key, enable DEBUG, and allow all hosts. Generate a new secret key, load it from a protected environment variable, set DEBUG to False, and configure specific allowed hosts before any public deployment. Never reuse the exposed key.
+The settings now read `DJANGO_SECRET_KEY`, `DJANGO_DEBUG`, and `DJANGO_ALLOWED_HOSTS` from the environment. The fallback secret key is for local development only. Before deployment, generate a new secret key, set `DJANGO_DEBUG=False`, and provide only the required hostnames through `DJANGO_ALLOWED_HOSTS`. The original key was committed in an earlier revision, so do not reuse it.

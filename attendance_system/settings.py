@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,12 +21,20 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-h5&&hp#%w8jzuk@^p$*5eb11^vb)h40&$-in#o!wqof0r*ejbc'
+# Use a unique DJANGO_SECRET_KEY in every deployed environment.
+# The fallback is only for local development and must never be used in production.
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "insecure-local-development-key-do-not-deploy")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Enable debugging explicitly for local development; disable it in production.
+DEBUG = os.environ.get("DJANGO_DEBUG", "True").lower() == "true"
 
-ALLOWED_HOSTS = ['*']
+# Add the deployed hostnames through DJANGO_ALLOWED_HOSTS (comma-separated).
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
+    if host.strip()
+]
 
 
 # Application definition
